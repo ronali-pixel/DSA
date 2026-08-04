@@ -1,0 +1,336 @@
+public class BinarySearchTree {
+
+
+    // Node class
+    class Node {
+
+        int data;
+        Node left;
+        Node right;
+
+
+        Node(int value) {
+
+            data = value;
+            left = null;
+            right = null;
+
+        }
+
+    }
+
+
+
+    Node root;
+
+
+
+    // Insert operation
+    Node insert(Node root, int value) {
+
+
+        if(root == null) {
+
+            return new Node(value);
+
+        }
+
+
+        if(value < root.data) {
+
+            root.left = insert(root.left,value);
+
+        }
+
+        else if(value > root.data) {
+
+            root.right = insert(root.right,value);
+
+        }
+
+
+        return root;
+
+    }
+
+
+
+    // Search operation
+    boolean search(Node root, int value) {
+
+
+        if(root == null) {
+
+            return false;
+
+        }
+
+
+        if(root.data == value) {
+
+            return true;
+
+        }
+
+
+        if(value < root.data) {
+
+            return search(root.left,value);
+
+        }
+
+        else {
+
+            return search(root.right,value);
+
+        }
+
+    }
+
+
+
+
+    // Find minimum value
+    Node findMin(Node root) {
+
+
+        while(root.left != null) {
+
+            root = root.left;
+
+        }
+
+        return root;
+
+    }
+
+
+
+
+    // Find maximum value
+    Node findMax(Node root) {
+
+
+        while(root.right != null) {
+
+            root = root.right;
+
+        }
+
+        return root;
+
+    }
+
+
+
+
+
+    // Delete operation
+    Node delete(Node root, int value) {
+
+
+        if(root == null) {
+
+            return null;
+
+        }
+
+
+
+        if(value < root.data) {
+
+
+            root.left = delete(root.left,value);
+
+
+        }
+
+        else if(value > root.data) {
+
+
+            root.right = delete(root.right,value);
+
+
+        }
+
+        else {
+
+
+            // Case 1: No child
+            if(root.left == null && root.right == null) {
+
+                return null;
+
+            }
+
+
+            // Case 2: One child
+            else if(root.left == null) {
+
+                return root.right;
+
+            }
+
+            else if(root.right == null) {
+
+                return root.left;
+
+            }
+
+
+            // Case 3: Two children
+            else {
+
+
+                Node temp = findMin(root.right);
+
+
+                root.data = temp.data;
+
+
+                root.right = delete(root.right,temp.data);
+
+            }
+
+        }
+
+
+        return root;
+
+    }
+
+
+
+
+
+    // Inorder traversal
+    void inorder(Node root) {
+
+
+        if(root != null) {
+
+            inorder(root.left);
+
+            System.out.print(root.data+" ");
+
+            inorder(root.right);
+
+        }
+
+    }
+
+
+
+
+
+    // Preorder traversal
+    void preorder(Node root) {
+
+
+        if(root != null) {
+
+
+            System.out.print(root.data+" ");
+
+            preorder(root.left);
+
+            preorder(root.right);
+
+        }
+
+    }
+
+
+
+
+    // Postorder traversal
+    void postorder(Node root) {
+
+
+        if(root != null) {
+
+
+            postorder(root.left);
+
+            postorder(root.right);
+
+            System.out.print(root.data+" ");
+
+        }
+
+    }
+
+
+
+
+
+    public static void main(String args[]) {
+
+
+        BinarySearchTree tree = new BinarySearchTree();
+
+
+
+        // Insert values
+        int values[] = {50,30,70,20,40,60,80};
+
+
+        for(int value : values) {
+
+            tree.root = tree.insert(tree.root,value);
+
+        }
+
+
+
+        System.out.println("Inorder Traversal:");
+
+        tree.inorder(tree.root);
+
+
+
+        System.out.println("\n\nPreorder Traversal:");
+
+        tree.preorder(tree.root);
+
+
+
+        System.out.println("\n\nPostorder Traversal:");
+
+        tree.postorder(tree.root);
+
+
+
+        // Search
+        System.out.println("\n\nSearch 40:");
+
+        System.out.println(tree.search(tree.root,40));
+
+
+
+        // Minimum
+        System.out.println("\nMinimum:");
+
+        System.out.println(tree.findMin(tree.root).data);
+
+
+
+        // Maximum
+        System.out.println("\nMaximum:");
+
+        System.out.println(tree.findMax(tree.root).data);
+
+
+
+        // Delete
+        tree.root = tree.delete(tree.root,30);
+
+
+
+        System.out.println("\nAfter deleting 30:");
+
+        tree.inorder(tree.root);
+
+    }
+
+}
